@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchener Junior Rangers U11A — Positioning &amp; Breakout Guide</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & Rajdhani -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Rajdhani', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .player-marker {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .player-shadow {
+      filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.35));
+    }
+    .puck-shadow {
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Kitchener Junior Rangers U11A Branded Top Header -->
+  <header class="bg-[#00205B] border-b-2 border-[#CE1126] sticky top-0 z-20 shadow-xl">
+    <!-- Top Red & White Team Stripe Accent -->
+    <div class="h-1 w-full bg-gradient-to-r from-[#CE1126] via-white to-[#CE1126]"></div>
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row items-center justify-between gap-2.5">
+      <!-- Team Crest & Title -->
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- Official Kitchener Junior Rangers Shield Crest (Compact & Proportional) -->
+        <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 bg-white rounded-lg p-0.5 shadow-sm ring-1 ring-white/40 flex items-center justify-center overflow-hidden">
+          <svg viewBox="0 0 220 220" width="44" height="44" class="w-full h-full block" role="img" aria-label="Kitchener Junior Rangers Logo">
+            <defs>
+              <!-- Inner Shield Clip Path for Clean Diagonal & Triangle Fills -->
+              <clipPath id="kjrInnerShieldClip">
+                <path d="M 18 16 L 54 16 L 68 30 L 152 30 L 166 16 L 202 16 L 190 42 L 190 162 Q 190 190 156 196 Q 124 202 110 212 Q 96 202 64 196 Q 30 190 30 162 L 30 42 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- Outer Royal/Navy Blue Shield Border (#0B2265) -->
+            <path d="M 8 8 L 58 8 L 72 22 L 148 22 L 162 8 L 212 8 L 198 40 L 198 164 Q 198 198 158 205 Q 126 210 110 220 Q 94 210 62 205 Q 22 198 22 164 L 22 40 Z"
+              fill="#0B2265"/>
+
+            <!-- White Inner Trim Border -->
+            <path d="M 14 13 L 56 13 L 70 27 L 150 27 L 164 13 L 206 13 L 193 41 L 193 163 Q 193 193 157 199 Q 125 205 110 215 Q 95 205 63 199 Q 27 193 27 163 L 27 41 Z"
+              fill="#FFFFFF"/>
+
+            <!-- Shield Interior Content (Clipped to Inner Shield) -->
+            <g clip-path="url(#kjrInnerShieldClip)">
+              <!-- Base White Interior (Forms the Diagonal Sash) -->
+              <rect x="0" y="0" width="220" height="220" fill="#FFFFFF"/>
+
+              <!-- Top Horizontal Royal/Navy Blue Banner (#0B2265) -->
+              <rect x="0" y="0" width="220" height="69" fill="#0B2265"/>
+
+              <!-- White Divider Line Below Top Banner -->
+              <line x1="0" y1="71" x2="220" y2="71" stroke="#FFFFFF" stroke-width="4"/>
+
+              <!-- Upper-Right Red Triangle Section (#C8102E) -->
+              <polygon points="82,73 195,73 195,152" fill="#C8102E"/>
+
+              <!-- Lower-Left Royal/Navy Blue Triangle Section (#0B2265) -->
+              <polygon points="25,94 25,212 164,212" fill="#0B2265"/>
+
+              <!-- Top Banner Bold Condensed White Text: KITCHENER -->
+              <text x="110" y="61"
+                font-family="Impact, 'Arial Narrow', 'Rajdhani', sans-serif"
+                font-weight="900"
+                font-size="34"
+                letter-spacing="1.2"
+                textLength="152"
+                lengthAdjust="spacingAndGlyphs"
+                fill="#FFFFFF"
+                text-anchor="middle">KITCHENER</text>
+
+              <!-- Diagonal Sash Bold Red Text: RANGERS -->
+              <g transform="translate(115, 136) rotate(36.5)">
+                <text x="0" y="9"
+                  font-family="Impact, 'Arial Narrow', 'Rajdhani', sans-serif"
+                  font-weight="900"
+                  font-size="33"
+                  letter-spacing="1.2"
+                  textLength="142"
+                  lengthAdjust="spacingAndGlyphs"
+                  fill="#C8102E"
+                  text-anchor="middle">RANGERS</text>
+              </g>
+
+              <!-- Bottom-Left Bold White Slab-Serif Text: JR -->
+              <text x="38" y="185"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-weight="900"
+                font-size="33"
+                letter-spacing="-0.5"
+                fill="#FFFFFF"
+                stroke="#FFFFFF"
+                stroke-width="1.2">JR</text>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-xl sm:text-2xl tracking-wide uppercase text-white leading-none">
+            Kitchener Junior Rangers U11A
+          </h1>
+          <p class="text-[11px] sm:text-xs text-blue-200 font-medium mt-0.5">
+            Team Positioning Playbook
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Main Zone Tabs -->
+      <nav class="bg-[#00153D] p-1 rounded-xl border border-blue-800/70 grid grid-cols-2 sm:grid-cols-4 gap-1 w-full lg:w-auto" aria-label="Rink Zones">
+        <button id="tab-defensive" onclick="selectZone('defensive')" class="px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-center leading-tight">
+          Defensive Zone
+        </button>
+        <button id="tab-offensivePoss" onclick="selectZone('offensivePoss')" class="px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-center leading-tight">
+          Offensive Zone with Possession
+        </button>
+        <button id="tab-offensiveNoPoss" onclick="selectZone('offensiveNoPoss')" class="px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-center leading-tight">
+          Offensive Zone without Possession
+        </button>
+        <button id="tab-breakout" onclick="selectZone('breakout')" class="px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-center leading-tight">
+          Breakout
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 flex flex-col gap-4">
+
+    <!-- Step 1: Big, Clear Puck Location Buttons for the Selected Zone -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+          Where is the puck?
+        </span>
+        <span id="zone-subtitle" class="text-xs font-semibold text-blue-400">
+          Defending our net (Net is at the bottom)
+        </span>
+      </div>
+      <div id="puck-spot-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Step 2: Zoomed-In Rink + Plain-English Player Jobs -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left Column: Big Zoomed-In Ice Rink (7 cols) -->
+      <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-3 sm:p-4 shadow-xl flex flex-col gap-3">
+        <!-- Rink Orientation Header -->
+        <div class="flex items-center justify-between px-2 text-xs font-bold uppercase tracking-wider">
+          <span id="rink-top-label" class="text-slate-400">Blue Line</span>
+          <span id="rink-side-hint" class="text-slate-500 text-[11px] normal-case font-medium">Left Side = Left | Right Side = Right</span>
+        </div>
+
+        <!-- Zoomed-In Half-Rink / Breakout SVG (viewBox adjusts dynamically so Offensive Zone reaches y=580 cleanly) -->
+        <div class="w-full overflow-hidden rounded-2xl border-4 border-slate-700 bg-white shadow-inner select-none">
+          <svg id="rink-svg" viewBox="0 0 600 520" class="w-full h-auto block" role="img" aria-label="Hockey Rink Diagram">
+            <defs>
+              <!-- Clean Ice Surface -->
+              <radialGradient id="iceSurface" cx="50%" cy="50%" r="70%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#edf6fc"/>
+              </radialGradient>
+
+              <!-- Arrowheads for Pass & Movement Lanes -->
+              <marker id="arrowPass" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L7,3 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arrowMove" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L7,3 z" fill="#16a34a"/>
+              </marker>
+              <marker id="arrowPressure" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/>
+              </marker>
+
+              <!-- Clip paths for rounded end-zone corners -->
+              <clipPath id="bottomEndClip">
+                <path d="M 0,0 L 600,0 L 600,400 Q 600,520 480,520 L 120,520 Q 0,520 0,400 Z"/>
+              </clipPath>
+              <clipPath id="topEndClip">
+                <path d="M 120,0 L 480,0 Q 600,0 600,120 L 600,580 L 0,580 L 0,120 Q 0,0 120,0 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- Dynamic Rink Markings Layer (Changes cleanly per Zone) -->
+            <g id="rink-markings-layer"></g>
+
+            <!-- Dynamic Passing & Movement Arrows Layer -->
+            <g id="arrows-layer"></g>
+
+            <!-- Players Layer (G, LD, RD, LW/F1, C/F2, RW/F3) -->
+            <g id="players-layer"></g>
+
+            <!-- Puck Marker -->
+            <g id="puck-marker" class="puck-shadow">
+              <circle cx="0" cy="0" r="22" fill="#0f172a" fill-opacity="0.12" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <circle cx="0" cy="0" r="11" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>
+              <g transform="translate(0, -20)">
+                <rect x="-22" y="-10" width="44" height="15" rx="5" fill="#0f172a"/>
+                <text x="0" y="0" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">PUCK</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Simple Color Key Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 text-xs text-slate-300">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="flex items-center gap-1.5 font-semibold">
+              <span class="w-3.5 h-3.5 rounded-full bg-red-600 border-2 border-white inline-block"></span>
+              <span id="legend-forwards-text">Forwards (LW, C, RW)</span>
+            </span>
+            <span class="flex items-center gap-1.5 font-semibold">
+              <span class="w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white inline-block"></span>
+              Defense (LD, RD)
+            </span>
+            <span id="legend-goalie-item" class="flex items-center gap-1.5 font-semibold">
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-slate-900 inline-block"></span>
+              Goalie (G)
+            </span>
+          </div>
+          <span class="text-slate-400 text-[11px]">Tap any player on the ice to highlight</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Play Summary + Plain-English Job List (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+
+        <!-- Play Overview Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="play-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300">
+              Defensive Zone
+            </span>
+          </div>
+          <h2 id="play-title" class="font-display font-bold text-2xl text-white tracking-wide">
+            Puck in Our Left Corner
+          </h2>
+          <p id="play-overview" class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            Keep everyone inside "the house" (between the dots and the net). One defender pressures the corner while teammates protect the slot and points.
+          </p>
+        </div>
+
+        <!-- Players' Jobs at a Glance -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+              Every Player's Job
+            </h3>
+            <span class="text-[11px] text-slate-500">Click a player to highlight</span>
+          </div>
+
+          <div id="player-jobs-list" class="space-y-2.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. PLAYER DEFINITIONS (Distinct Colors for Forwards, Defense, Goalie)
+    // =========================================================================
+    const PLAYERS = {
+      LW: { code: 'LW', name: 'Left Wing',     fill: '#dc2626', text: '#ffffff', stroke: '#ffffff', badgeBg: 'bg-red-600 text-white' },
+      C:  { code: 'C',  name: 'Center',        fill: '#dc2626', text: '#ffffff', stroke: '#ffffff', badgeBg: 'bg-red-600 text-white' },
+      RW: { code: 'RW', name: 'Right Wing',    fill: '#dc2626', text: '#ffffff', stroke: '#ffffff', badgeBg: 'bg-red-600 text-white' },
+      LD: { code: 'LD', name: 'Left Defense',  fill: '#2563eb', text: '#ffffff', stroke: '#ffffff', badgeBg: 'bg-blue-600 text-white' },
+      RD: { code: 'RD', name: 'Right Defense', fill: '#2563eb', text: '#ffffff', stroke: '#ffffff', badgeBg: 'bg-blue-600 text-white' },
+      G:  { code: 'G',  name: 'Goalie',        fill: '#facc15', text: '#0f172a', stroke: '#0f172a', badgeBg: 'bg-amber-400 text-slate-950' }
+    };
+
+    const FULL_PLAYER_ORDER = ['LW', 'C', 'RW', 'LD', 'RD', 'G'];
+    const SKATERS_ONLY_ORDER = ['LW', 'C', 'RW', 'LD', 'RD'];
+
+    // =========================================================================
+    // 2. PLAYBOOK SCENARIOS (4 Zones -> Clear Puck Spots)
+    //    Coordinate System:
+    //    - "defensive" & "breakout": 600 x 520, Our net at BOTTOM (300, 465)
+    //    - "offensivePoss" & "offensiveNoPoss": 600 x 580, Opponent net at TOP (300, 65), Blue line at y = 515
+    // =========================================================================
+    const PLAYBOOK = {
+      defensive: {
+        label: 'Defensive Zone',
+        subtitle: 'Defending our net (Our net is at the bottom)',
+        topLabel: 'Blue Line (Top)',
+        viewBox: '0 0 600 520',
+        legendForwards: 'Forwards (LW, C, RW)',
+        showGoalie: true,
+        playerOrder: FULL_PLAYER_ORDER,
+        plays: [
+          {
+            id: 'd-left-corner',
+            buttonLabel: 'Puck: Left Corner',
+            badge: 'D-Zone • Opponent Puck',
+            title: 'Puck in Our Left Corner',
+            overview: 'Our Left Defenseman battles the puck carrier in the corner while the Center supports underneath. Everyone else protects the middle slot ("the house") and covers the blue line.',
+            puck: { x: 85, y: 445 },
+            arrows: [
+              { x1: 120, y1: 415, x2: 94, y2: 438, type: 'pressure' },
+              { x1: 185, y1: 385, x2: 145, y2: 410, type: 'move' }
+            ],
+            positions: {
+              LW: { x: 145, y: 215, job: 'Cover the opponent Left Defenseman at the blue line—block point shots and take away their passing lane.' },
+              C:  { x: 165, y: 395, job: 'Support LD in the corner ("low and slow"). Pick up the loose puck or tie up the second attacker.' },
+              RW: { x: 350, y: 295, job: 'Protect the high slot and watch the weak-side opponent defenseman so nobody sneaks backdoor.' },
+              LD: { x: 115, y: 420, job: 'Pressure the puck carrier in the left corner—keep your body between the attacker and our net.' },
+              RD: { x: 285, y: 420, job: 'Own the front of our net ("net-front battle")—clear rebounds and tie up sticks in the crease.' },
+              G:  { x: 288, y: 458, job: 'Hug the left post in your post-lean stance and watch for passes into the slot.' }
+            }
+          },
+          {
+            id: 'd-right-corner',
+            buttonLabel: 'Puck: Right Corner',
+            badge: 'D-Zone • Opponent Puck',
+            title: 'Puck in Our Right Corner',
+            overview: 'Our Right Defenseman pressures the puck in the right corner with Center support, while our Left Defenseman locks down the net front and our wingers guard the points.',
+            puck: { x: 515, y: 445 },
+            arrows: [
+              { x1: 480, y1: 415, x2: 506, y2: 438, type: 'pressure' },
+              { x1: 415, y1: 385, x2: 455, y2: 410, type: 'move' }
+            ],
+            positions: {
+              RW: { x: 455, y: 215, job: 'Cover the opponent Right Defenseman at the blue line—stay in the shooting lane and be ready to break out.' },
+              C:  { x: 435, y: 395, job: 'Support RD down low in the right corner—help win the 2-on-1 puck battle and move the puck up the boards.' },
+              LW: { x: 250, y: 295, job: 'Collapse into the high slot ("the house") and keep an eye on the weak-side point player.' },
+              RD: { x: 485, y: 420, job: 'Angle the puck carrier into the right boards, stop them from walking out front, and separate player from puck.' },
+              LD: { x: 315, y: 420, job: 'Protect the front of the net—box out attackers and sweep away any rebounds.' },
+              G:  { x: 312, y: 458, job: 'Seal the right post tightly, track the puck behind the net, and stay ready for a quick slot pass.' }
+            }
+          },
+          {
+            id: 'd-left-point',
+            buttonLabel: 'Puck: Left Point (Opp D)',
+            badge: 'D-Zone • Opponent Point Shot',
+            title: 'Opponent Left Defenseman Has Puck at Blue Line',
+            overview: 'Our Left Wing rushes out into the shooting lane with an active stick to block or hurry the shot, while everyone else packs the slot to clear rebounds and tie up sticks.',
+            puck: { x: 135, y: 145 },
+            arrows: [
+              { x1: 155, y1: 195, x2: 140, y2: 162, type: 'pressure' },
+              { x1: 135, y1: 145, x2: 295, y2: 445, type: 'pass' }
+            ],
+            positions: {
+              LW: { x: 152, y: 185, job: 'Sprint out into the shooting lane ("front the shot") with your stick on the ice—force a hurried shot or dump-in.' },
+              C:  { x: 265, y: 345, job: 'Patrol the middle slot—block high tips and be ready to jump on loose rebounds.' },
+              RW: { x: 385, y: 275, job: 'Slide into the high slot to take away cross-ice D-to-D passes and protect the middle.' },
+              LD: { x: 268, y: 418, job: 'Box out attackers on the left side of the crease so the goalie has a clear sightline to the blue line.' },
+              RD: { x: 332, y: 418, job: 'Tie up sticks on the backdoor / right side of the net and clear any rebounds into the corner.' },
+              G:  { x: 292, y: 452, job: 'Look around screens to see the puck leave the defenseman\'s stick and control rebounds.' }
+            }
+          },
+          {
+            id: 'd-right-point',
+            buttonLabel: 'Puck: Right Point (Opp D)',
+            badge: 'D-Zone • Opponent Point Shot',
+            title: 'Opponent Right Defenseman Has Puck at Blue Line',
+            overview: 'Our Right Wing closes out into the shooting lane immediately while our Center and defensemen keep the front of the net clear so our goalie can see the shot.',
+            puck: { x: 465, y: 145 },
+            arrows: [
+              { x1: 445, y1: 195, x2: 460, y2: 162, type: 'pressure' },
+              { x1: 465, y1: 145, x2: 305, y2: 445, type: 'pass' }
+            ],
+            positions: {
+              RW: { x: 448, y: 185, job: 'Close out fast into the shooting lane with an active stick—block the shot or force them wide.' },
+              C:  { x: 335, y: 345, job: 'Guard the middle of "the house" so no opponent gets a free tip in the slot.' },
+              LW: { x: 215, y: 275, job: 'Pull inside toward the high slot to cut off D-to-D passes and help clear rebounds.' },
+              RD: { x: 332, y: 418, job: 'Battle for inside position at the net front—clear screens so the goalie sees the puck.' },
+              LD: { x: 268, y: 418, job: 'Protect the backdoor post, lift opponent sticks, and clear rebounds away from danger.' },
+              G:  { x: 308, y: 452, job: 'Square up to the right point shooter, look through traffic, and steer rebounds to the corners.' }
+            }
+          }
+        ]
+      },
+
+      offensivePoss: {
+        label: 'Offensive Zone with Possession',
+        subtitle: 'Attacking the opponent net with the puck (Opponent net is at the top)',
+        topLabel: 'Opponent Net (Top)',
+        viewBox: '0 0 600 580',
+        legendForwards: 'Forwards (LW, C, RW)',
+        showGoalie: false,
+        playerOrder: SKATERS_ONLY_ORDER,
+        plays: [
+          {
+            id: 'o-left-corner',
+            buttonLabel: 'Puck: Left Corner',
+            badge: 'Offensive Zone with Possession • Our Puck',
+            title: 'We Have the Puck in the Left Corner',
+            overview: 'Triangle attack on the left side: LW works the corner, C finds open ice in the high slot, RW battles at the net front, and LD & RD hold the blue line.',
+            puck: { x: 85, y: 85 },
+            arrows: [
+              { x1: 85, y1: 128, x2: 235, y2: 225, type: 'pass' },
+              { x1: 85, y1: 128, x2: 325, y2: 145, type: 'pass' },
+              { x1: 85, y1: 128, x2: 145, y2: 515, type: 'pass' }
+            ],
+            positions: {
+              LW: { x: 85, y: 128, roleTitle: 'Left Wing (Puck Carrier)', job: 'Control the puck in the left corner, protect it with your body, and look to pass to the slot, net-front, or back to LD.' },
+              C:  { x: 235, y: 225, roleTitle: 'Center (Slot Support)', job: 'Find soft open ice in the high slot ("bumper" spot) ready for a quick shot or pass to the backdoor.' },
+              RW: { x: 325, y: 145, roleTitle: 'Right Wing (Net-Front)', job: 'Screen the goalie, battle for rebounds at the edge of the crease, and keep your stick on the ice for tips.' },
+              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (Strong Point)', job: 'Hold the left blue line as a safe outlet pass option. Be ready to walk the line or put a low shot on net.' },
+              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (Weak Point)', job: 'Hold the right blue line ready for a D-to-D one-timer pass while making sure no opponent sneaks behind you.' }
+            }
+          },
+          {
+            id: 'o-right-corner',
+            buttonLabel: 'Puck: Right Corner',
+            badge: 'Offensive Zone with Possession • Our Puck',
+            title: 'We Have the Puck in the Right Corner',
+            overview: 'Mirror attack on the right side: RW works the corner, C finds soft ice in the high slot, LW battles at the net front, and LD & RD lock down the blue line.',
+            puck: { x: 515, y: 85 },
+            arrows: [
+              { x1: 515, y1: 128, x2: 365, y2: 225, type: 'pass' },
+              { x1: 515, y1: 128, x2: 275, y2: 145, type: 'pass' },
+              { x1: 515, y1: 128, x2: 455, y2: 515, type: 'pass' }
+            ],
+            positions: {
+              RW: { x: 515, y: 128, roleTitle: 'Right Wing (Puck Carrier)', job: 'Control the puck in the right corner, protect it with your body, and look to pass to the slot, net-front, or back to RD.' },
+              C:  { x: 365, y: 225, roleTitle: 'Center (Slot Support)', job: 'Find soft open ice in the high slot ("bumper" spot) ready for a quick shot or pass to the backdoor.' },
+              LW: { x: 275, y: 145, roleTitle: 'Left Wing (Net-Front)', job: 'Screen the goalie, battle for rebounds at the edge of the crease, and keep your stick on the ice for tips.' },
+              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (Weak Point)', job: 'Hold the left blue line ready for a D-to-D one-timer pass while making sure no opponent sneaks behind you.' },
+              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (Strong Point)', job: 'Hold the right blue line as a safe outlet pass option. Be ready to walk the line or put a low shot on net.' }
+            }
+          },
+          {
+            id: 'o-left-d',
+            buttonLabel: 'Puck: Left Defenseman (LD)',
+            badge: 'Offensive Zone with Possession • Our Puck',
+            title: 'Puck at Our Left Defenseman (LD)',
+            overview: 'LD quarterbacks the attack from the left blue line! C screens the goalie in front of the net, LW supports the half-wall, and RW hunts backdoor rebounds.',
+            puck: { x: 145, y: 472 },
+            arrows: [
+              { x1: 145, y1: 515, x2: 295, y2: 82, type: 'pass' },
+              { x1: 145, y1: 515, x2: 430, y2: 515, type: 'pass' }
+            ],
+            positions: {
+              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (Puck Carrier)', job: 'Keep your head up at the blue line: take a low wrist shot through traffic, pass D-to-D to RD, or rim it back down the boards.' },
+              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (D-to-D Partner)', job: 'Hold the right blue line open for a D-to-D pass and one-timer, while protecting against a counterattack.' },
+              C:  { x: 295, y: 138, roleTitle: 'Center (Net-Front Screen)', job: 'Stand right in front of the goalie to take away their eyes and tip the point shot, then hunt for rebounds.' },
+              LW: { x: 140, y: 265, roleTitle: 'Left Wing (High Wall / Bumper)', job: 'Stay open along the half-wall as a quick pass option if LD gets pressured at the blue line.' },
+              RW: { x: 375, y: 175, roleTitle: 'Right Wing (Backdoor / Rebound)', job: 'Position near the far post for backdoor tap-ins, rebound cleanup, and wide deflections.' }
+            }
+          },
+          {
+            id: 'o-right-d',
+            buttonLabel: 'Puck: Right Defenseman (RD)',
+            badge: 'Offensive Zone with Possession • Our Puck',
+            title: 'Puck at Our Right Defenseman (RD)',
+            overview: 'RD runs the offense from the right point! C screens the goalie in front of the net, RW supports the right half-wall, and LW hunts backdoor rebounds.',
+            puck: { x: 455, y: 472 },
+            arrows: [
+              { x1: 455, y1: 515, x2: 305, y2: 82, type: 'pass' },
+              { x1: 455, y1: 515, x2: 170, y2: 515, type: 'pass' }
+            ],
+            positions: {
+              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (Puck Carrier)', job: 'Keep your head up at the blue line: take a low wrist shot through traffic, pass D-to-D to LD, or rim it back down the boards.' },
+              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (D-to-D Partner)', job: 'Hold the left blue line open for a D-to-D pass and one-timer, while protecting against a counterattack.' },
+              C:  { x: 305, y: 138, roleTitle: 'Center (Net-Front Screen)', job: 'Stand right in front of the goalie to take away their eyes and tip the point shot, then hunt for rebounds.' },
+              RW: { x: 460, y: 265, roleTitle: 'Right Wing (High Wall / Bumper)', job: 'Stay open along the half-wall as a quick pass option if RD gets pressured at the blue line.' },
+              LW: { x: 225, y: 175, roleTitle: 'Left Wing (Backdoor / Rebound)', job: 'Position near the far post for backdoor tap-ins, rebound cleanup, and wide deflections.' }
+            }
+          }
+        ]
+      },
+
+      offensiveNoPoss: {
+        label: 'Offensive Zone without Possession',
+        subtitle: 'Forechecking to win the puck back (Opponent net is at the top)',
+        topLabel: 'Opponent Net (Top)',
+        viewBox: '0 0 600 580',
+        legendForwards: 'Forecheckers (F1, F2, F3)',
+        showGoalie: false,
+        playerOrder: SKATERS_ONLY_ORDER,
+        plays: [
+          {
+            id: 'onp-left-corner',
+            buttonLabel: 'Puck: Left Corner',
+            badge: 'Offensive Zone without Possession • Forecheck',
+            title: 'Forechecking: Opponent Has Puck in Left Corner',
+            overview: 'F1 and F2 double-team the puck carrier in the left corner to force a turnover, while F3 sits at the top of the left circle / high slot in front of the net to cut off middle passes. LD and RD hold the exact same blue-line spots.',
+            puck: { x: 68, y: 92 },
+            arrows: [
+              { x1: 88, y1: 128, x2: 74, y2: 104, type: 'pressure' },
+              { x1: 130, y1: 148, x2: 96, y2: 112, type: 'pressure' },
+              { x1: 235, y1: 315, x2: 195, y2: 265, type: 'move' }
+            ],
+            positions: {
+              LW: { label: 'F1', x: 88, y: 128, roleTitle: 'F1 — First Forechecker (On Puck)', job: 'Angle the puck carrier into the left corner, take away their time and space, and pin them against the boards.' },
+              C:  { label: 'F2', x: 130, y: 148, roleTitle: 'F2 — Second Forechecker (Double-Team)', job: 'Jump right in alongside F1 to double-team the puck—pick up the loose puck when F1 separates the opponent from it.' },
+              RW: { label: 'F3', x: 235, y: 315, roleTitle: 'F3 — High Slot / Top of Left Circle', job: 'Stay high at the top of the left circle in front of the net—intercept passes through the middle and back up F1 & F2.' },
+              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (Strong Blue Line)', job: 'Hold the exact same left blue-line spot—pinch down the boards only if the puck rim is clearly yours to win.' },
+              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (Weak Blue Line)', job: 'Hold the exact same right blue-line spot—stay above the play as the safety valve against any breakouts.' }
+            }
+          },
+          {
+            id: 'onp-right-corner',
+            buttonLabel: 'Puck: Right Corner',
+            badge: 'Offensive Zone without Possession • Forecheck',
+            title: 'Forechecking: Opponent Has Puck in Right Corner',
+            overview: 'F1 and F2 pressure and double-team the puck carrier in the right corner, while F3 holds the top of the right circle / high slot in front of the net. LD and RD remain in their exact same blue-line spots.',
+            puck: { x: 532, y: 92 },
+            arrows: [
+              { x1: 512, y1: 128, x2: 526, y2: 104, type: 'pressure' },
+              { x1: 470, y1: 148, x2: 504, y2: 112, type: 'pressure' },
+              { x1: 365, y1: 315, x2: 405, y2: 265, type: 'move' }
+            ],
+            positions: {
+              RW: { label: 'F1', x: 512, y: 128, roleTitle: 'F1 — First Forechecker (On Puck)', job: 'Angle the puck carrier into the right corner, stop them from skating behind the net, and force a quick panic play.' },
+              C:  { label: 'F2', x: 470, y: 148, roleTitle: 'F2 — Second Forechecker (Double-Team)', job: 'Support F1 immediately on the puck—win the 2-on-1 battle in the corner and feed F3 in the slot.' },
+              LW: { label: 'F3', x: 365, y: 315, roleTitle: 'F3 — High Slot / Top of Right Circle', job: 'Position at the top of the right circle in front of the net—take away middle outlet passes and be ready to shoot on a turnover.' },
+              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (Weak Blue Line)', job: 'Hold the exact same left blue-line spot—watch for cross-ice clears and protect the middle of the ice.' },
+              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (Strong Blue Line)', job: 'Hold the exact same right blue-line spot—keep pucks in at the blue line when the opponent tries to chip up the boards.' }
+            }
+          }
+        ]
+      },
+
+      breakout: {
+        label: 'Breakout',
+        subtitle: 'Breaking out of our zone into the neutral zone (Attacking UP)',
+        topLabel: 'Neutral Zone (Attack Up)',
+        viewBox: '0 0 600 520',
+        legendForwards: 'Forwards (LW, C, RW)',
+        showGoalie: true,
+        playerOrder: FULL_PLAYER_ORDER,
+        plays: [
+          {
+            id: 'b-left',
+            buttonLabel: 'Breakout: Up Left Boards',
+            badge: 'Breakout • Left Side',
+            title: 'Clean Breakout Up the Left Boards',
+            overview: 'LD retrieves the puck behind our net and passes up the left boards to LW right on the wall. The Center curls low through the middle with speed ("low and slow") and hits RW stretching high up the right side past the blue line.',
+            puck: { x: 245, y: 492 },
+            arrows: [
+              { x1: 245, y1: 492, x2: 32, y2: 295, type: 'pass' },
+              { x1: 32, y1: 290, x2: 240, y2: 230, type: 'pass' },
+              { x1: 245, y1: 225, x2: 482, y2: 138, type: 'pass' },
+              { x1: 355, y1: 360, x2: 245, y2: 235, type: 'move' }
+            ],
+            positions: {
+              LD: { x: 245, y: 492, job: 'Pick up the puck behind the net, look up ice, and make a crisp pass up the left boards to LW on the wall.' },
+              LW: { x: 24, y: 290, job: 'Get right on the left boards at the top of the circle. Receive LD\'s pass and hit the Center skating through the middle.' },
+              C:  { x: 245, y: 230, job: 'Curl low through the middle ("low and slow") with speed—receive the pass and hit RW stretching up the right side!' },
+              RW: { x: 495, y: 125, job: 'Stretch high up the right side past the blue line into open ice to receive the cross-ice breakout pass from C.' },
+              RD: { x: 355, y: 445, job: 'Protect the front of our net first, then follow the play up ice once the puck safely crosses our blue line.' },
+              G:  { x: 300, y: 462, job: 'Talk loudly to LD ("Boards!", "Center!", "Time!") so they know where forecheckers are coming from.' }
+            }
+          },
+          {
+            id: 'b-right',
+            buttonLabel: 'Breakout: Up Right Boards',
+            badge: 'Breakout • Right Side',
+            title: 'Clean Breakout Up the Right Boards',
+            overview: 'Mirror breakout up the right side: RD collects the puck behind our net, snaps a pass to RW right on the right boards, C curls low through the center lane, and LW stretches high up the left side past the blue line.',
+            puck: { x: 355, y: 492 },
+            arrows: [
+              { x1: 355, y1: 492, x2: 568, y2: 295, type: 'pass' },
+              { x1: 568, y1: 290, x2: 360, y2: 230, type: 'pass' },
+              { x1: 355, y1: 225, x2: 118, y2: 138, type: 'pass' },
+              { x1: 245, y1: 360, x2: 355, y2: 235, type: 'move' }
+            ],
+            positions: {
+              RD: { x: 355, y: 492, job: 'Retrieve the puck behind our net, scan for pressure, and pass cleanly up the right boards to RW on the wall.' },
+              RW: { x: 576, y: 290, job: 'Post up right on the right boards at the top of the circle, take RD\'s pass, and dish inside to the streaking Center.' },
+              C:  { x: 355, y: 230, job: 'Time your curl low through the middle lane so you catch the pass at full speed and hit LW up the left side.' },
+              LW: { x: 105, y: 125, job: 'Stretch high up the left side past the blue line into open ice to receive the cross-ice breakout pass from C.' },
+              LD: { x: 245, y: 445, job: 'Guard the front of the net until the puck clears the zone, then join the rush as trailing support.' },
+              G:  { x: 300, y: 462, job: 'Call out the open play ("Up the wall!", "Middle!") to help RD make a quick, confident pass.' }
+            }
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      zone: 'defensive',      // 'defensive' | 'offensivePoss' | 'offensiveNoPoss' | 'breakout'
+      playIndex: 0,           // Index inside PLAYBOOK[zone].plays
+      highlightedPlayer: null // Optional player code ('LW', 'C', etc.) clicked by user
+    };
+
+    // =========================================================================
+    // 4. USER ACTIONS
+    // =========================================================================
+    function selectZone(zoneKey) {
+      state.zone = zoneKey;
+      state.playIndex = 0;
+      state.highlightedPlayer = null;
+      renderAll();
+    }
+
+    function selectPlay(index) {
+      state.playIndex = index;
+      renderAll();
+    }
+
+    function toggleHighlightPlayer(code) {
+      state.highlightedPlayer = state.highlightedPlayer === code ? null : code;
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5. RINK DRAWING HELPERS (Zoomed-In End Zones & Breakout View)
+    // =========================================================================
+    function buildRinkMarkingsSVG(zone) {
+      // Bottom End-Zone View (used for "defensive" and "breakout")
+      if (zone === 'defensive' || zone === 'breakout') {
+        const blueLineY = zone === 'breakout' ? 175 : 115;
+        const centerLineHTML = zone === 'breakout'
+          ? `
+            <!-- Center Red Line at top for Breakout Neutral Zone context -->
+            <line x1="0" y1="35" x2="600" y2="35" stroke="#dc2626" stroke-width="8"/>
+            <line x1="0" y1="35" x2="600" y2="35" stroke="#ffffff" stroke-width="3" stroke-dasharray="12,12"/>
+            <circle cx="150" cy="145" r="6" fill="#dc2626"/>
+            <circle cx="450" cy="145" r="6" fill="#dc2626"/>
+            <text x="300" y="22" font-size="11" font-weight="800" fill="#64748b" text-anchor="middle" letter-spacing="1.5">NEUTRAL ZONE</text>
+          `
+          : '';
+
+        return `
+          <g clip-path="url(#bottomEndClip)">
+            <!-- Ice Surface -->
+            <rect x="0" y="0" width="600" height="520" fill="url(#iceSurface)"/>
+
+            <!-- High-Danger "House" Slot Shading (Defensive Zone only) -->
+            ${zone === 'defensive' ? `
+              <polygon points="245,465 150,310 150,210 450,210 450,310 355,465"
+                fill="#ef4444" fill-opacity="0.06" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,6"/>
+              <text x="300" y="295" font-size="11" font-weight="800" fill="#ef4444" fill-opacity="0.45" text-anchor="middle" letter-spacing="1.5">PROTECT THE HOUSE</text>
+            ` : ''}
+
+            ${centerLineHTML}
+
+            <!-- Blue Line -->
+            <line x1="0" y1="${blueLineY}" x2="600" y2="${blueLineY}" stroke="#1d4ed8" stroke-width="9"/>
+
+            <!-- Left Faceoff Circle -->
+            <g transform="translate(150, 355)">
+              <circle cx="0" cy="0" r="82" fill="none" stroke="#dc2626" stroke-width="3"/>
+              <circle cx="0" cy="0" r="6" fill="#dc2626"/>
+              <line x1="-94" y1="-16" x2="-82" y2="-16" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="-94" y1="16" x2="-82" y2="16" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="82" y1="-16" x2="94" y2="-16" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="82" y1="16" x2="94" y2="16" stroke="#dc2626" stroke-width="2.5"/>
+            </g>
+
+            <!-- Right Faceoff Circle -->
+            <g transform="translate(450, 355)">
+              <circle cx="0" cy="0" r="82" fill="none" stroke="#dc2626" stroke-width="3"/>
+              <circle cx="0" cy="0" r="6" fill="#dc2626"/>
+              <line x1="-94" y1="-16" x2="-82" y2="-16" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="-94" y1="16" x2="-82" y2="16" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="82" y1="-16" x2="94" y2="-16" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="82" y1="16" x2="94" y2="16" stroke="#dc2626" stroke-width="2.5"/>
+            </g>
+
+            <!-- Goal Line -->
+            <line x1="0" y1="465" x2="600" y2="465" stroke="#dc2626" stroke-width="3"/>
+
+            <!-- Goal Crease (Facing Up) -->
+            <path d="M 272 465 L 272 440 A 35 35 0 0 1 328 440 L 328 465 Z"
+              fill="#93c5fd" fill-opacity="0.7" stroke="#dc2626" stroke-width="2.5"/>
+
+            <!-- Our Net -->
+            <path d="M 276 465 L 281 486 L 319 486 L 324 465"
+              fill="#e2e8f0" stroke="#dc2626" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="300" y="502" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle" letter-spacing="1">OUR NET</text>
+
+            <!-- Outer Boards Outline -->
+            <path d="M 2,0 L 598,0 L 598,400 Q 598,518 480,518 L 120,518 Q 2,518 2,400 Z"
+              fill="none" stroke="#334155" stroke-width="4"/>
+          </g>
+        `;
+      }
+
+      // Top End-Zone View (used for "offensivePoss" and "offensiveNoPoss", 600 x 580)
+      // Opponent net is at top (300, 65), goal line at y = 65, faceoff circles at y = 215, blue line at y = 515
+      const slotColor = zone === 'offensiveNoPoss' ? '#ef4444' : '#10b981';
+
+      return `
+        <g clip-path="url(#topEndClip)">
+          <!-- Ice Surface -->
+          <rect x="0" y="0" width="600" height="580" fill="url(#iceSurface)"/>
+
+          <!-- High-Danger Slot Shading -->
+          <polygon points="245,65 150,240 150,360 450,360 450,240 355,65"
+            fill="${slotColor}" fill-opacity="0.06" stroke="${slotColor}" stroke-width="2" stroke-dasharray="6,6"/>
+
+          <!-- Goal Line -->
+          <line x1="0" y1="65" x2="600" y2="65" stroke="#dc2626" stroke-width="3"/>
+
+          <!-- Goal Crease (Facing Down) -->
+          <path d="M 272 65 L 272 90 A 35 35 0 0 0 328 90 L 328 65 Z"
+            fill="#93c5fd" fill-opacity="0.7" stroke="#dc2626" stroke-width="2.5"/>
+
+          <!-- Opponent Net -->
+          <path d="M 276 65 L 281 44 L 319 44 L 324 65"
+            fill="#e2e8f0" stroke="#dc2626" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="300" y="30" font-size="10" font-weight="800" fill="#059669" text-anchor="middle" letter-spacing="1">OPPONENT NET</text>
+
+          <!-- Left Faceoff Circle (Top of circle is at y = 297, matching F3 at y = 315) -->
+          <g transform="translate(150, 215)">
+            <circle cx="0" cy="0" r="82" fill="none" stroke="#dc2626" stroke-width="3"/>
+            <circle cx="0" cy="0" r="6" fill="#dc2626"/>
+            <line x1="-94" y1="-16" x2="-82" y2="-16" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="-94" y1="16" x2="-82" y2="16" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="82" y1="-16" x2="94" y2="-16" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="82" y1="16" x2="94" y2="16" stroke="#dc2626" stroke-width="2.5"/>
+          </g>
+
+          <!-- Right Faceoff Circle (Top of circle is at y = 297, matching F3 at y = 315) -->
+          <g transform="translate(450, 215)">
+            <circle cx="0" cy="0" r="82" fill="none" stroke="#dc2626" stroke-width="3"/>
+            <circle cx="0" cy="0" r="6" fill="#dc2626"/>
+            <line x1="-94" y1="-16" x2="-82" y2="-16" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="-94" y1="16" x2="-82" y2="16" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="82" y1="-16" x2="94" y2="-16" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="82" y1="16" x2="94" y2="16" stroke="#dc2626" stroke-width="2.5"/>
+          </g>
+
+          <!-- Offensive Blue Line (at y = 515 so LD & RD stand right on the blue line) -->
+          <line x1="0" y1="515" x2="600" y2="515" stroke="#1d4ed8" stroke-width="9"/>
+          <text x="300" y="556" font-size="11" font-weight="800" fill="#1d4ed8" text-anchor="middle" letter-spacing="1.5">OFFENSIVE BLUE LINE (POINT)</text>
+
+          <!-- Outer Boards Outline -->
+          <path d="M 120,2 L 480,2 Q 598,2 598,120 L 598,578 L 2,578 L 2,120 Q 2,2 120,2 Z"
+            fill="none" stroke="#334155" stroke-width="4"/>
+        </g>
+      `;
+    }
+
+    // =========================================================================
+    // 6. MAIN RENDER FUNCTION
+    // =========================================================================
+    function renderAll() {
+      const zoneData = PLAYBOOK[state.zone];
+      const currentPlay = zoneData.plays[state.playIndex];
+
+      // 1. Update Top Zone Tabs Styling
+      ['defensive', 'offensivePoss', 'offensiveNoPoss', 'breakout'].forEach(zKey => {
+        const btn = document.getElementById(`tab-${zKey}`);
+        if (zKey === state.zone) {
+          btn.className = 'px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-center leading-tight bg-[#CE1126] text-white shadow-md ring-1 ring-white/30';
+        } else {
+          btn.className = 'px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-center leading-tight text-blue-200 hover:text-white hover:bg-[#00205B]';
+        }
+      });
+
+      // 2. Render Puck Location Buttons for Selected Zone
+      document.getElementById('zone-subtitle').textContent = zoneData.subtitle;
+      const spotButtonsContainer = document.getElementById('puck-spot-buttons');
+      spotButtonsContainer.className = zoneData.plays.length === 2
+        ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'
+        : 'grid grid-cols-2 sm:grid-cols-4 gap-2.5';
+
+      spotButtonsContainer.innerHTML = zoneData.plays.map((play, idx) => {
+        const isActive = idx === state.playIndex;
+        return `
+          <button onclick="selectPlay(${idx})" class="px-4 py-3 rounded-xl font-bold text-xs sm:text-sm border transition-all flex items-center justify-center gap-2 text-center ${
+            isActive
+              ? 'bg-[#00205B] border-[#CE1126] text-white shadow-lg shadow-blue-950/60 ring-1 ring-[#CE1126] scale-[1.01]'
+              : 'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white'
+          }">
+            <span class="w-2.5 h-2.5 rounded-full ${isActive ? 'bg-[#CE1126] ring-2 ring-white' : 'bg-slate-600'} shrink-0"></span>
+            <span>${play.buttonLabel}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 3. Update Rink SVG ViewBox, Top Label, Legend & Markings
+      const rinkSvg = document.getElementById('rink-svg');
+      rinkSvg.setAttribute('viewBox', zoneData.viewBox);
+
+      document.getElementById('rink-top-label').textContent = zoneData.topLabel;
+      document.getElementById('legend-forwards-text').textContent = zoneData.legendForwards;
+      document.getElementById('legend-goalie-item').style.display = zoneData.showGoalie ? 'flex' : 'none';
+      document.getElementById('rink-markings-layer').innerHTML = buildRinkMarkingsSVG(state.zone);
+
+      // 4. Render Dashed Passing & Movement Arrows
+      const arrowsLayer = document.getElementById('arrows-layer');
+      arrowsLayer.innerHTML = currentPlay.arrows.map(a => {
+        const color = a.type === 'pass' ? '#2563eb' : a.type === 'move' ? '#16a34a' : '#dc2626';
+        const marker = a.type === 'pass' ? 'url(#arrowPass)' : a.type === 'move' ? 'url(#arrowMove)' : 'url(#arrowPressure)';
+        return `
+          <line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}"
+            stroke="${color}" stroke-width="3.5" stroke-dasharray="7,5"
+            stroke-opacity="0.8" marker-end="${marker}"/>
+        `;
+      }).join('');
+
+      // 5. Render Active Players (Big, Clear Circles on the Ice)
+      const playersLayer = document.getElementById('players-layer');
+      playersLayer.innerHTML = '';
+
+      zoneData.playerOrder.forEach(code => {
+        const meta = PLAYERS[code];
+        const pos = currentPlay.positions[code];
+        if (!pos) return;
+        const displayCode = pos.label || code;
+        const isHighlighted = state.highlightedPlayer === code;
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
+        g.setAttribute('class', 'player-marker player-shadow');
+        g.style.cursor = 'pointer';
+        g.addEventListener('click', () => toggleHighlightPlayer(code));
+
+        // Highlight Halo Ring if selected
+        if (isHighlighted) {
+          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ring.setAttribute('r', '31');
+          ring.setAttribute('fill', meta.fill);
+          ring.setAttribute('fill-opacity', '0.25');
+          ring.setAttribute('stroke', meta.fill);
+          ring.setAttribute('stroke-width', '3');
+          g.appendChild(ring);
+        }
+
+        // Player Circle
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('r', isHighlighted ? '24' : '22');
+        circle.setAttribute('fill', meta.fill);
+        circle.setAttribute('stroke', meta.stroke);
+        circle.setAttribute('stroke-width', '3');
+        g.appendChild(circle);
+
+        // Player Position Label (LW, C, RW, F1, F2, F3, LD, RD, G)
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('y', '5.5');
+        label.setAttribute('font-size', '15');
+        label.setAttribute('font-weight', '800');
+        label.setAttribute('fill', meta.text);
+        label.setAttribute('text-anchor', 'middle');
+        label.textContent = displayCode;
+        g.appendChild(label);
+
+        playersLayer.appendChild(g);
+      });
+
+      // 6. Position the Puck Marker
+      const puckMarker = document.getElementById('puck-marker');
+      puckMarker.setAttribute('transform', `translate(${currentPlay.puck.x}, ${currentPlay.puck.y})`);
+
+      // 7. Update Right-Side Play Overview & Plain-English Player Jobs List
+      document.getElementById('play-badge').textContent = currentPlay.badge;
+      document.getElementById('play-title').textContent = currentPlay.title;
+      document.getElementById('play-overview').textContent = currentPlay.overview;
+
+      const jobsList = document.getElementById('player-jobs-list');
+      jobsList.innerHTML = zoneData.playerOrder.map(code => {
+        const meta = PLAYERS[code];
+        const pos = currentPlay.positions[code];
+        if (!pos) return '';
+        const displayCode = pos.label || code;
+        const displayName = pos.roleTitle || meta.name;
+        const isHighlighted = state.highlightedPlayer === code;
+
+        return `
+          <div onclick="toggleHighlightPlayer('${code}')" class="cursor-pointer rounded-xl p-3 border transition-all flex items-start gap-3 ${
+            isHighlighted
+              ? 'bg-slate-800 border-blue-400 shadow-md'
+              : 'bg-slate-950/90 border-slate-800/90 hover:border-slate-700'
+          }">
+            <span class="w-9 h-9 rounded-xl font-display font-bold text-base flex items-center justify-center shrink-0 shadow-sm ${meta.badgeBg}">
+              ${displayCode}
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-white">${displayName}</span>
+                ${isHighlighted ? '<span class="text-[10px] font-bold uppercase tracking-wider text-blue-400">Selected</span>' : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">${pos.job}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
